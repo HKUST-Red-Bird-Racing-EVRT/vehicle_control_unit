@@ -14,6 +14,7 @@
 #ifndef AMS_HPP
 #define AMS_HPP
 
+#include "CanIds.hpp"
 #include "Scheduler.hpp"
 #include "CarState.hpp"
 
@@ -25,12 +26,11 @@
 
 constexpr uint32_t AMS_TIMEOUT_MILLIS = 1000; /**< Timeout for AMS response in milliseconds */
 
-constexpr canid_t AMS_SEND_CMD = 0x500; /**< CAN ID for sending commands to the AMS */
 constexpr uint8_t AMD_CMD_START_HV = 0x01; /**< Command to start HV */
 
 /** Start HV command frame */
 constexpr can_frame start_hv_msg = {
-    AMS_SEND_CMD, /**< can_id */
+    CanIds::Ams::SEND_CMD, /**< can_id */
     1,            /**< can_dlc */
     {AMD_CMD_START_HV}  /**< data: MainRlyCmd = 1 (output HV), ShutDownCmd = 1 (do not shutdown) */
 };

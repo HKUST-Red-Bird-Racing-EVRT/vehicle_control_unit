@@ -15,6 +15,7 @@
 #define PEDAL_HPP
 
 #include <stdint.h>
+#include "CanIds.hpp"
 #include "CarState.hpp"
 #include "Interp.hpp"
 #include "Curves.hpp"
@@ -91,7 +92,7 @@ private:
      * @brief CAN frame to stop the motor
      */
     const can_frame stop_frame = {
-        MOTOR_SEND, /**< can_id */
+        CanIds::Motor::SEND, /**< can_id */
         3,          /**< can_dlc */
         0x90,       /**< data, torque command */
         0x00,       /**< data, 0 torque * 2 */
@@ -101,7 +102,7 @@ private:
      * @brief CAN frame for torque command
      */
     can_frame torque_msg = {
-        MOTOR_SEND, /**< can_id */
+        CanIds::Motor::SEND, /**< can_id */
         3,          /**< can_dlc */
         0x90,       /**< data, torque command */
         0x00,       /**< data, init as 0 torque * 2 */
@@ -115,9 +116,6 @@ private:
     static constexpr LinearInterp<uint16_t, int16_t, int32_t, 5> THROTTLE_MAP{THROTTLE_TABLE};               /**< Interpolation map for throttle torque */
     static constexpr LinearInterp<uint16_t, int16_t, int32_t, 5> BRAKE_MAP{BRAKE_TABLE};                     /**< Interpolation map for brake torque */
     static constexpr LinearInterp<uint16_t, uint16_t, uint32_t, 2> APPS_3V3_SCALE_MAP{APPS_3V3_SCALE_TABLE}; /**< Interpolation map for APPS_3V3->APPS_5V */
-
-    static constexpr canid_t MOTOR_SEND = 0x201; /**< Motor send CAN ID */
-    static constexpr canid_t MOTOR_READ = 0x181; /**< Motor read CAN ID */
 
     static constexpr uint8_t REGID_READ = 0x3D; /**< Register ID for reading motor data */
 

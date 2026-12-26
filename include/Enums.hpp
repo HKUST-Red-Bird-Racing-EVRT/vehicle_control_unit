@@ -9,7 +9,7 @@
 #ifndef ENUMS_HPP
 #define ENUMS_HPP
 #include <stdint.h>
-#include <can.h> // canid_t
+#include "CanIds.hpp"
 
 /**
  * @brief Main car status state machine.
@@ -47,22 +47,6 @@ enum class McpIndex : uint8_t
     Motor = 0,     /**< Motor CAN MCP2515 instance */
     Bms = 1,       /**< BMS CAN MCP2515 instance */
     Datalogger = 2 /**< Datalogger CAN MCP2515 instance */
-};
-
-// === CAN IDs ===
-
-/**
- * @brief CAN message IDs for status and brake debug.
- *
- * Used for sending car status and brake messages over CAN bus.
- */
-enum class StatusCanId : canid_t
-{
-    CarMsg = 0x693,          /**< Debug: car status message */
-    StaCarChangeMsg = 0x694, /**< Debug: car status change message */
-    BrakeMsg = 0x695,        /**< Debug: brake status message */
-    BmsMsg = 0x696,          /**< Debug: BMS status message */
-    HallSensorMsg = 0x697    /**< Debug: Hall sensor message */
 };
 
 #endif // ENUMS_HPP

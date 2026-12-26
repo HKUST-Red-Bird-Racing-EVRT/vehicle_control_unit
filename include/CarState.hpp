@@ -12,13 +12,10 @@
 #ifndef CAR_STATE_HPP
 #define CAR_STATE_HPP
 
+#include "CanIds.hpp"
 #include "Enums.hpp"
 #include <can.h>
 #include <stdint.h>
-
-constexpr canid_t TELEMETRY_PEDAL_MSG = 0x700; /**< Telemetry: Pedal readings message */
-constexpr canid_t TELEMETRY_MOTOR_MSG = 0x701; /**< Telemetry: Digital signals message */
-constexpr canid_t TELEMETRY_BMS_MSG = 0x710;   /**< Telemetry: Car state message */
 
 /**
  * @brief Telemetry frame structure for the Pedals.
@@ -79,7 +76,7 @@ struct TelemetryFramePedal
     constexpr can_frame toCanFrame() const
     {
         return can_frame{
-            TELEMETRY_PEDAL_MSG,               // can_id
+            CanIds::Telemetry::PEDAL,               // can_id
             8,                                 // can_dlc
             static_cast<__u8>(apps_5v & 0xFF), // data
             static_cast<__u8>(((apps_5v >> 8) & 0x03) | ((apps_3v3 & 0x3F) << 2)),
@@ -109,7 +106,7 @@ struct TelemetryFrameMotor
     constexpr can_frame toCanFrame() const
     {
         return can_frame{
-            TELEMETRY_MOTOR_MSG, // can_id
+            CanIds::Telemetry::MOTOR, // can_id
             8,                   // can_dlc
             static_cast<__u8>(torque_val & 0xFF),
             static_cast<__u8>((torque_val >> 8) & 0xFF),
@@ -137,7 +134,7 @@ struct TelemetryFrameAms
     constexpr can_frame toCanFrame() const
     {
         return can_frame{
-            TELEMETRY_BMS_MSG, // can_id
+            CanIds::Telemetry::BMS, // can_id
             8,                 // can_dlc
             ams_data[0],
             ams_data[1],

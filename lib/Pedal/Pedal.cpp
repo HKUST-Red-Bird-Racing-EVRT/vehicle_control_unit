@@ -10,6 +10,7 @@
  * @copyright Copyright (c) 2026 Red Bird Racing
  */
 
+#include "CanIds.hpp"
 #include "Pedal.hpp"
 #include "SignalProcessing.hpp"
 #include "CarState.hpp"
@@ -58,7 +59,7 @@ void Pedal::initFilter()
     motor_can.setConfigMode();
     while (motor_can.setFilterMask(MCP2515::MASK0, false, 0x7FF) != MCP2515::ERROR_OK)
         ;
-    while (motor_can.setFilter(MCP2515::RXF0, false, MOTOR_READ) != MCP2515::ERROR_OK)
+    while (motor_can.setFilter(MCP2515::RXF0, false, CanIds::Motor::READ) != MCP2515::ERROR_OK)
         ;
     motor_can.setNormalMode();
 }
@@ -261,7 +262,7 @@ bool Pedal::checkPedalFault()
 MCP2515::ERROR Pedal::sendCyclicRead(const uint8_t reg_id, const uint8_t read_period)
 {
     const can_frame cyclic_request = {
-        MOTOR_SEND, /**< can_id */
+        CanIds::Motor::SEND, /**< can_id */
         3,          /**< can_dlc */
         REGID_READ, /**< data, register ID */
         reg_id,     /**< data, sub ID */
@@ -274,7 +275,7 @@ bool Pedal::checkCyclicRead(const uint8_t reg_id)
 {
     can_frame rx_frame;
     if (motor_can.readMessage(&rx_frame) == MCP2515::ERROR_OK &&
-        rx_frame.can_id == MOTOR_READ &&
+        rx_frame.can_id == CanIds::Motor::READ &&
         rx_frame.can_dlc > 3 &&
         rx_frame.data[0] == reg_id)
     {
@@ -291,7 +292,7 @@ void Pedal::readMotor()
     can_frame rx_frame;
     if (motor_can.readMessage(&rx_frame) == MCP2515::ERROR_OK)
     {
-        if (rx_frame.can_id == MOTOR_READ && rx_frame.can_dlc > 3)
+        if (rx_frame.can_id == CanIds::Motor::READ && rx_frame.can_dlc > 3)
         {
             if (rx_frame.data[0] == SPEED_IST)
             {
